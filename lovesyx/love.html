@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>七夕快乐哟</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Microsoft YaHei", sans-serif;
+      background: linear-gradient(to right, #ffdde1, #ee9ca7);
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, p {
+      color: #fff;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+      margin: 0.5em;
+    }
+
+    .intro {
+      margin-top: 50px;
+      font-size: 1.2em;
+      line-height: 1.8em;
+      padding: 0 15px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    .photo-container {
+      margin: 30px auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      padding: 0 10px;
+    }
+
+    .photo-container img {
+      width: 90%;
+      max-width: 280px;
+      border-radius: 15px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      opacity: 0;
+      transform: scale(0.5) translateY(20px);
+      animation: popIn 1s forwards;
+    }
+
+    @keyframes popIn {
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .ending {
+      margin: 60px auto;
+      font-size: 1.5em;
+      font-weight: bold;
+      padding: 0 15px;
+      animation: fadeIn 4s ease-in-out;
+    }
+
+    /* 爱心按钮 */
+    .heart {
+      font-size: 3em;
+      color: red;
+      cursor: pointer;
+      margin-top: 30px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* 飘动的爱心粒子 */
+    .heart-fall {
+      position: absolute;
+      top: -20px;
+      font-size: 18px;
+      color: rgba(255, 100, 150, 0.7);
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 背景音乐 -->
+  <audio id="bgm" loop>
+    <source src="music.mp3" type="audio/mpeg">
+    你的浏览器不支持播放音乐。
+  </audio>
+
+  <!-- 开场 -->
+  <div class="intro">
+    <h1>我们的第一个七夕</h1>
+    <p>今天是我们在一起的第253天</p>
+    <p>时间过得好快，我们在一起那么久。<br>
+    我们从刚开始每个人总说我们长得很像，到现在每个人都在质疑我们不相爱。<br>
+    我常常让你不开心并对我失望，不过你还是给了我机会。<br>
+    谢谢宝贝那么坚定的选择我，我相信我们可以变得更好更幸福哟！<br>
+    不是辛福，是幸福 ❤️</p>
+  </div>
+
+  <!-- 爱心按钮：点击才显示照片 -->
+  <div>
+    <span class="heart" onclick="showPhotos()">❤️</span>
+    <p>按这里我的傻婆</p>
+  </div>
+
+  <!-- 照片 -->
+  <div class="photo-container hidden" id="photos">
+    <img src="photo1.jpg" style="animation-delay: 0.5s;">
+    <img src="photo2.jpg" style="animation-delay: 1s;">
+    <img src="photo3.jpg" style="animation-delay: 1.5s;">
+    <img src="photo4.jpg" style="animation-delay: 2s;">
+    <img src="photo5.jpg" style="animation-delay: 2.5s;">
+  </div>
+
+  <!-- 结尾 -->
+  <div class="ending hidden" id="ending">
+    <h2>圆圆老婆，七夕快乐 💕</h2>
+    <p>第一次自己做，可能不是很好 嘿嘿嘿<br>不过爱你哟！</p>
+  </div>
+
+  <script>
+    function showPhotos() {
+      document.getElementById("photos").classList.remove("hidden");
+      document.getElementById("ending").classList.remove("hidden");
+      document.querySelector(".heart").style.display = "none";
+      document.getElementById("bgm").play();
+    }
+
+    // 飘动爱心粒子
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart-fall";
+      heart.innerText = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 2) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, 500);
+  </script>
+
+</body>
+</html>
